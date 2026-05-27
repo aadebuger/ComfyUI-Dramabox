@@ -1,0 +1,39 @@
+# Vendored upstream — must be re-fetched per host, not committed.
+dramabox_source/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+
+# Build / packaging
+dist/
+build/
+*.tar.gz
+*.whl
+
+# Backups (v3 §4: must NOT live under custom_nodes/)
+*.bak
+*.bak.*
+
+# Local outputs / scratch
+out/
+output/
+results/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local secrets
+.env
+.env.*

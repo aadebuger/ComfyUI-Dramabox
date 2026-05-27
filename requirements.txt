@@ -1,0 +1,12 @@
+# ComfyUI-Dramabox node-side deps.
+#
+# These are the deps the *nodes* (loader/generator/voice_ref) need at runtime
+# inside the ComfyUI venv. They do NOT include the CLI's deps — see
+# cli/requirements.txt for that.
+#
+# Heavy deps (torch / transformers / accelerate / diffusers / safetensors /
+# huggingface_hub / librosa / etc.) are expected to be present in the
+# ComfyUI venv already, or are installed via dramabox_source/requirements.txt
+# by scripts/install_deps.sh.
+
+soundfile>=0.12

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ComfyUI-Dramabox"
+version = "0.1.2"
+description = "ComfyUI custom nodes for ResembleAI Dramabox (LTX-2.3 expressive TTS with voice cloning)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "aadebuger" }]
+keywords = ["comfyui", "tts", "dramabox", "ltx-2", "voice-cloning", "resemble-ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+# Runtime deps are kept *minimal* here; the heavy upstream deps come from
+# dramabox_source/requirements.txt and are installed by scripts/install_deps.sh.
+# torch / transformers are expected to be present in the ComfyUI venv already.
+dependencies = [
+    "soundfile>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/aadebuger/ComfyUI-Dramabox"
+Issues = "https://github.com/aadebuger/ComfyUI-Dramabox/issues"
+Upstream = "https://github.com/resemble-ai/DramaBox"
+
+[tool.setuptools]
+packages = ["nodes"]
+
+[tool.setuptools.package-data]
+nodes = ["*.md"]

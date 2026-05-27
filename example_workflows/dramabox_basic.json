@@ -1,0 +1,37 @@
+{
+  "loader": {
+    "class_type": "DramaboxLoader",
+    "inputs": {
+      "device": "cuda:0",
+      "dtype": "bf16",
+      "model_root": "",
+      "compile_model": false,
+      "bnb_4bit": true,
+      "lora_path": "",
+      "force_reload": false,
+      "evict_others": true
+    }
+  },
+  "generate": {
+    "class_type": "DramaboxGenerate",
+    "inputs": {
+      "model": ["loader", 0],
+      "prompt": "A regal woman speaks with cold fury in a measured, low voice. She sighs deeply, \"I have told you a thousand times, and yet here we are again.\" Her voice sharpens with rising anger, \"Do you honestly think I enjoy repeating myself?!\" She lets out a cold, mocking laugh, \"Hahaha, how utterly pathetic you are.\"",
+      "cfg_scale": 2.5,
+      "stg_scale": 1.5,
+      "seed": 42,
+      "watermark": true,
+      "duration_multiplier": 1.1,
+      "gen_duration": 0.0,
+      "ref_duration": 10.0,
+      "rescale_scale": "auto"
+    }
+  },
+  "save": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "audio": ["generate", 0],
+      "filename_prefix": "dramabox"
+    }
+  }
+}

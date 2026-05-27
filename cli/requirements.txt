@@ -1,0 +1,12 @@
+# ComfyUI-Dramabox CLI deps — pin to a single third-party package.
+#
+# Everything else the CLI uses is Python stdlib (urllib for HTTP, json,
+# argparse, uuid, pathlib). To run dramabox_cli.py / dramabox_batch.py on
+# a client machine (Mac, laptop, CI runner), this is the ONLY thing you
+# need to install:
+#
+#     uv pip install -r cli/requirements.txt
+#     # or:
+#     pip install websocket-client
+
+websocket-client>=1.7
